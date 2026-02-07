@@ -1,0 +1,183 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--font-family-primary, sans-serif);
+  background-color: #1a1a1a;
+}
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* ===== TOKENS DE DESIGN DO MÍSTICA MOBILE ===== */
+:root {
+  /* Cores Principais */
+  --brand-primary: #660099; /* Cor da Marca Vivo */
+  --text-primary: #000000; /* Texto Principal */
+  --text-secondary: #666666; /* Texto Secundário */
+  --vivo-grey: #dddddd;
+
+  /* Font Family */
+  --font-family-primary: "Vivo Type", sans-serif;
+}
+.color-brand {
+  color: var(--brand-primary);
+}
+.color-secondary {
+  color: var(--text-secondary);
+}
+.text-weight-medium {
+  font-weight: 500;
+}
+
+.text-preset-8 {
+  font-family: var(--fontFamily-fontFamily, "Vivo Type");
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 400;
+  /* Novos atributos para animação */
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(20px);
+  position: absolute; /* Importante para o texto não "pular" ao trocar */
+  line-height: 40px;
+}
+
+/* Estado ativo (visível no centro) */
+.text-preset-8.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Estado de saída (sobe e desaparece) */
+.text-preset-8.exit {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.textColorbrand-primary {
+  color: var(--brand-primary);
+}
+
+.container-body {
+  position: relative;
+  width: 375px;
+  height: 812px;
+  margin: 20px auto;
+  border: 1px solid #000;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 88px 0px 34px 0px;
+  background-color: #ffffff;
+}
+
+.nav-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+.content {
+  position: absolute;
+  top: 50%;
+  left: 0px;
+  transform: translate(0%, -50%);
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.footer {
+  position: absolute;
+  bottom: 56px;
+  left: 0px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  gap: 6px;
+}
+
+.progress-wrapper {
+  width: 100%;
+  height: 6px;
+  background: var(--vivo-grey);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 100%;
+  background: var(--brand-primary);
+  transition: width 0.3s linear;
+}
