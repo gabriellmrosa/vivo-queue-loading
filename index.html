@@ -1,35 +1,157 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-br">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Document</title>
+    <title>Vivo - Preview Master</title>
+    <style>
+      /* Estilos do Shell/Fundo */
+      body {
+        margin: 0;
+        background-color: #1a1a1a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: sans-serif;
+        overflow: hidden;
+      }
+
+      /* O "Celular" que segura os protótipos */
+      .device-wrapper {
+        position: relative;
+        width: 375px;
+        height: 812px;
+        background: #000;
+        border-radius: 40px;
+        padding: 10px; /* Moldura do celular */
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 32px;
+        background: white;
+      }
+
+      /* Menu de Navegação Superior Esquerdo */
+      .proto-nav {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+      }
+
+      .proto-btn {
+        background: #595959;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .proto-menu {
+        display: none;
+        position: absolute;
+        top: 45px;
+        left: 0;
+        background: white;
+        min-width: 220px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      .proto-menu.active {
+        display: block;
+      }
+
+      .proto-menu button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 14px 18px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-size: 13px;
+        border-bottom: 1px solid #f0f0f0;
+        transition: 0.2s;
+      }
+
+      .proto-menu button:hover {
+        background: #f9f9f9;
+        color: #660099;
+      }
+      .proto-menu button.active-proto {
+        border-left: 4px solid #660099;
+        font-weight: bold;
+      }
+    </style>
   </head>
   <body>
-    <div class="container-body">
-      <img src="./assets/nav-controls.png" class="nav-controls" alt="" />
-      <div class="content">
-        <h1 class="text-preset-8 textColorbrand-primary">
-          Não saia dessa tela!
-        </h1>
+    <nav class="proto-nav">
+      <button class="proto-btn" id="menu-trigger">
+        ☰ <span id="current-concept-name">Conceito 1: Texto Dinâmico</span>
+      </button>
+      <div class="proto-menu" id="main-menu">
+        <button onclick="loadProto('index-1.html', this)" class="active-proto">
+          Conceito 1: Texto Dinâmico
+        </button>
+        <button onclick="loadProto('index-2.html', this)">
+          Conceito 2: Tabela de Jogos
+        </button>
+        <button onclick="loadProto('index-3.html', this)">
+          Conceito 3: Tempo Estimado
+        </button>
+        <button onclick="loadProto('index-4.html', this)">
+          Conceito 4: Título Forte
+        </button>
       </div>
+    </nav>
 
-      <div class="footer">
-        <div class="queue-info">
-          <p class="position-label color-secondary">Posição na fila:</p>
-          <p
-            class="position-number color-brand text-weight-medium"
-            id="queue-count"
-          >
-            13.948
-          </p>
-        </div>
-        <div class="progress-wrapper">
-          <div id="progress-bar"></div>
-        </div>
-      </div>
+    <div class="device-wrapper">
+      <iframe src="index-1.html" id="proto-viewer"></iframe>
     </div>
-    <script src="progress.js"></script>
+
+    <script>
+      const menu = document.getElementById("main-menu");
+      const trigger = document.getElementById("menu-trigger");
+      const viewer = document.getElementById("proto-viewer");
+      const label = document.getElementById("current-concept-name"); // Referência para a label
+
+      // Toggle do Menu
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        menu.classList.toggle("active");
+      });
+
+      document.addEventListener("click", () => menu.classList.remove("active"));
+
+      // Função para carregar o protótipo no Iframe
+      function loadProto(url, btn) {
+        // 1. Atualiza o src do iframe
+        viewer.src = url;
+
+        // 2. Atualiza a label do botão principal com o texto do botão clicado
+        // Usamos trim() para limpar espaços em branco indesejados
+        label.innerText = btn.innerText.trim();
+
+        // 3. Atualiza o estado visual dos botões no menu
+        document
+          .querySelectorAll(".proto-menu button")
+          .forEach((b) => b.classList.remove("active-proto"));
+        btn.classList.add("active-proto");
+
+        // 4. Fecha o menu
+        menu.classList.remove("active");
+      }
+    </script>
   </body>
 </html>

@@ -20,7 +20,7 @@ body {
   /* 5. Improve text rendering */
   -webkit-font-smoothing: antialiased;
   font-family: var(--font-family-primary, sans-serif);
-  background-color: #1a1a1a;
+  background-color: #333333;
 }
 /* 6. Improve media defaults */
 img,
@@ -91,15 +91,15 @@ h6 {
 
 .text-preset-8 {
   font-family: var(--fontFamily-fontFamily, "Vivo Type");
+  text-wrap: wrap;
   font-size: 32px;
-  font-style: normal;
   font-weight: 400;
-  /* Novos atributos para animação */
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 40px;
   opacity: 0;
   transform: translateY(20px);
-  position: absolute; /* Importante para o texto não "pular" ao trocar */
-  line-height: 40px;
+  position: absolute;
+  /* Aumentamos a suavidade para acompanhar o ciclo longo */
+  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Estado ativo (visível no centro) */
@@ -122,12 +122,12 @@ h6 {
   position: relative;
   width: 375px;
   height: 812px;
-  margin: 20px auto;
-  border: 1px solid #000;
+  margin: 0px auto;
+  border: 1px solid #2e2e2e;
   border-radius: 24px;
   overflow: hidden;
   padding: 88px 0px 34px 0px;
-  background-color: #ffffff;
+  background-color: #fff;
 }
 
 .nav-controls {
